@@ -58,12 +58,12 @@ if (process.env.NODE_ENV === 'production') {
 
   const path = require('path');
   // Para cualquier otra ruta que no sea de la API, sirve el index.html de React
-  app.get('*', (req, res) => {
+  app.get('/{*any}', (req, res) => {
     res.sendFile(path.resolve(__dirname, 'client', 'build', 'index.html'));
   });
 }
 
 // Iniciar el servidor
-app.listen(PORT, () => {
+app.listen(PORT, '0.0.0.0', () => {
   console.log(`El servidor está corriendo en el puerto ${PORT}`);
 });
